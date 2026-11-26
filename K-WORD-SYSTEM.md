@@ -28,7 +28,7 @@
 ### Core loop
 
 ```
-Add word → Auto-translate (KO / EN / MY / Romanization)
+Add word → Manual entry (KO / EN / MY / Romanization)
     → Save vocabulary
     → Start lesson (5 / 10 / 20 questions)
     → See English + Myanmar

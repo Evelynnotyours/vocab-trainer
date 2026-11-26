@@ -1,22 +1,30 @@
 import { motion } from 'framer-motion'
-import { Home, PartyPopper, RotateCcw } from 'lucide-react'
+import { Home, PartyPopper, RotateCcw, Target } from 'lucide-react'
 
 interface LessonCompleteProps {
   totalQuestions: number
   correctCount: number
+  incorrectCount: number
   xpEarned: number
   accuracy: number
+  learnedLabels: string[]
+  needsPracticeLabels: string[]
   onPracticeAgain: () => void
-  onExit: () => void
+  onReviewMistakes: () => void
+  onBackToDashboard: () => void
 }
 
 export function LessonComplete({
   totalQuestions,
   correctCount,
+  incorrectCount,
   xpEarned,
   accuracy,
+  learnedLabels,
+  needsPracticeLabels,
   onPracticeAgain,
-  onExit,
+  onReviewMistakes,
+  onBackToDashboard,
 }: LessonCompleteProps) {
   return (
     <div className="flex min-h-full flex-col items-center justify-center bg-kw-green px-4 py-12">
@@ -24,28 +32,44 @@ export function LessonComplete({
         initial={{ opacity: 0, scale: 0.9, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 160, damping: 16 }}
-        className="kw-card-orange w-full max-w-md p-8 text-center"
+        className="kw-card w-full max-w-lg p-8 text-center"
       >
         <motion.div
-          animate={{ y: [0, -8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.6, ease: 'easeInOut' }}
+          animate={{ y: [0, -8, 0], rotate: [0, -6, 6, 0] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
           className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-[1.5rem] bg-kw-lime"
         >
           <PartyPopper className="h-8 w-8 text-kw-green" />
         </motion.div>
 
         <h1 className="text-3xl font-black tracking-tight text-kw-green">
-          Lesson complete!
+          Congratulations!
         </h1>
         <p className="mt-2 font-extrabold text-kw-green/75">
-          Great work practicing your Hangul typing.
+          Lesson complete — keep building your Hangul typing streak.
         </p>
 
-        <div className="mt-8 grid grid-cols-3 gap-3">
-          <Stat label="Score" value={`${correctCount}/${totalQuestions}`} tone="lime" />
-          <Stat label="XP" value={`+${xpEarned}`} tone="mint" />
-          <Stat label="Accuracy" value={`${accuracy}%`} tone="soft" />
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat label="XP" value={`+${xpEarned}`} tone="lime" />
+          <Stat label="Correct" value={String(correctCount)} tone="mint" />
+          <Stat label="Incorrect" value={String(incorrectCount)} tone="soft" />
+          <Stat label="Accuracy" value={`${accuracy}%`} tone="ice" />
         </div>
+
+        <p className="mt-3 text-sm font-bold text-kw-green/60">
+          {correctCount}/{totalQuestions} questions answered correctly
+        </p>
+
+        {learnedLabels.length > 0 && (
+          <WordList title="Words learned" words={learnedLabels} tone="mint" />
+        )}
+        {needsPracticeLabels.length > 0 && (
+          <WordList
+            title="Needs more practice"
+            words={needsPracticeLabels}
+            tone="orange"
+          />
+        )}
 
         <div className="mt-8 flex flex-col gap-3">
           <button
@@ -54,18 +78,51 @@ export function LessonComplete({
             className="kw-btn-primary flex items-center justify-center gap-2 px-5 py-3"
           >
             <RotateCcw className="h-4 w-4" />
-            Practice again
+            Practice Again
           </button>
           <button
             type="button"
-            onClick={onExit}
+            onClick={onReviewMistakes}
+            disabled={needsPracticeLabels.length === 0}
+            className="kw-btn-secondary flex items-center justify-center gap-2 px-5 py-3 disabled:opacity-40"
+          >
+            <Target className="h-4 w-4" />
+            Review Mistakes
+          </button>
+          <button
+            type="button"
+            onClick={onBackToDashboard}
             className="kw-btn-secondary flex items-center justify-center gap-2 px-5 py-3"
           >
             <Home className="h-4 w-4" />
-            Back to Flashcards
+            Back to Dashboard
           </button>
         </div>
       </motion.div>
+    </div>
+  )
+}
+
+function WordList({
+  title,
+  words,
+  tone,
+}: {
+  title: string
+  words: string[]
+  tone: 'mint' | 'orange'
+}) {
+  return (
+    <div
+      className={`mt-5 rounded-[1.25rem] px-4 py-3 text-left ${
+        tone === 'mint' ? 'bg-kw-mint' : 'bg-kw-orange/20'
+      }`}
+    >
+      <p className="text-xs font-extrabold uppercase text-kw-green/70">{title}</p>
+      <p className="mt-1 text-sm font-bold text-kw-green">
+        {words.slice(0, 8).join(' · ')}
+        {words.length > 8 ? ` · +${words.length - 8} more` : ''}
+      </p>
     </div>
   )
 }
@@ -85,7 +142,7 @@ function Stat({
       : tone === 'mint'
         ? 'kw-card-mint'
         : tone === 'soft'
-          ? 'kw-card'
+          ? 'bg-[#eef6ef] rounded-[1.25rem]'
           : 'kw-card-ice'
 
   return (

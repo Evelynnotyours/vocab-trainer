@@ -3,12 +3,14 @@ import { motion } from 'framer-motion'
 interface VocabularyPromptProps {
   english: string
   myanmar: string
+  category?: string
   heading?: string
 }
 
 export function VocabularyPrompt({
   english,
   myanmar,
+  category,
   heading = 'Translate the words',
 }: VocabularyPromptProps) {
   return (
@@ -24,6 +26,11 @@ export function VocabularyPrompt({
         transition={{ duration: 0.28 }}
         className="kw-card-orange px-6 py-10 sm:px-10 sm:py-14"
       >
+        {category && (
+          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.16em] text-kw-green/55">
+            Hint · {category}
+          </p>
+        )}
         <p className="text-3xl font-black tracking-tight text-kw-green sm:text-5xl">
           {english}
         </p>

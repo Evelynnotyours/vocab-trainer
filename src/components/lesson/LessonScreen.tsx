@@ -58,6 +58,7 @@ export function LessonScreen({
         <VocabularyPrompt
           english={question.promptEnglish}
           myanmar={question.promptMyanmar}
+          category={question.category ?? question.hint}
         />
         <KoreanAnswerInput
           value={input}

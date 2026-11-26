@@ -12,6 +12,22 @@ dist
 dist-ssr
 *.local
 
+# Backend
+backend/.env
+backend/.venv
+backend/venv
+backend/*.db
+backend/tests/*.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Accidental duplicate scaffold
+Vocab-Trainer-/
+
+# Vercel
+.vercel
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

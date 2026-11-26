@@ -1,0 +1,12 @@
+backend/.venv
+backend/venv
+backend/*.db
+backend/tests
+backend/.env
+node_modules
+dist
+.git
+Vocab-Trainer-
+*.md
+.cursor
+agent-transcripts

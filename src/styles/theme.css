@@ -131,3 +131,36 @@ h3 {
   font-weight: 900;
   letter-spacing: -0.03em;
 }
+
+/* Soft Signal Orange accents — use sparingly next to lime CTAs */
+.kw-accent-bar {
+  display: block;
+  width: 2.75rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--color-kw-orange);
+}
+
+.kw-accent-dot {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--color-kw-orange);
+  flex-shrink: 0;
+}
+
+.field-input {
+  width: 100%;
+  border-radius: 1.1rem;
+  border: 0;
+  background: #eef6ef;
+  padding: 0.7rem 0.9rem;
+  font-weight: 700;
+  color: var(--color-kw-green);
+  outline: none;
+}
+
+.field-input:focus {
+  box-shadow: 0 0 0 2px var(--color-kw-lime);
+}

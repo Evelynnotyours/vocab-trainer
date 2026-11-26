@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: kword-postgres
+    environment:
+      POSTGRES_USER: kword
+      POSTGRES_PASSWORD: kword
+      POSTGRES_DB: kword
+    ports:
+      - "5432:5432"
+    volumes:
+      - kword_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kword -d kword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kword_pgdata:
